@@ -816,6 +816,13 @@ function labCount(ta){
 function labClear(btn){const ta=btn.closest('.lab-card').querySelector('textarea');ta.value='';labCount(ta);}
 function labCopy(btn){
   const ta=btn.closest('.lab-card').querySelector('textarea');
+  if(!ta.value.trim())return;
+  navigator.clipboard.writeText(ta.value).then(()=>{
+    const b=btn;
+    b.textContent='Copied!';b.classList.add('copied');
+    setTimeout(()=>{b.textContent='Copy';b.classList.remove('copied');},2000);
+  });
+}
 </script>
 </body>
 </html>
