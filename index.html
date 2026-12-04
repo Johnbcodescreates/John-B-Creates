@@ -302,14 +302,14 @@ select.cf-input option{color:#111;background:#fff}
 .proj-tag.won{background:rgba(21,101,255,.1);color:var(--blue)}
 
 /* Innovation Lab */
-#innovationlab{background:var(--dark)}
-.lab-intro{color:rgba(255,255,255,.65);max-width:600px;margin:0 auto 40px;text-align:center;line-height:1.75}
+#innovationlab{background:var(--off)}
+.lab-intro{color:var(--grey);max-width:600px;margin:0 auto 40px;text-align:center;line-height:1.75}
 .lab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
-.lab-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:28px;transition:border-color .2s}
-.lab-card:hover{border-color:rgba(21,101,255,.4)}
+.lab-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:28px;transition:border-color .2s,box-shadow .2s}
+.lab-card:hover{border-color:rgba(21,101,255,.4);box-shadow:0 4px 20px rgba(21,101,255,.08)}
 .lab-num{font-family:'Oswald',sans-serif;font-weight:700;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
-.lab-card h3{font-family:'Oswald',sans-serif;font-weight:600;font-size:1rem;color:#fff;margin:0 0 10px}
-.lab-card p{font-size:.85rem;color:rgba(255,255,255,.55);line-height:1.6;margin:0 0 16px}
+.lab-card h3{font-family:'Oswald',sans-serif;font-weight:600;font-size:1rem;color:var(--dark);margin:0 0 10px}
+.lab-card p{font-size:.85rem;color:var(--grey);line-height:1.6;margin:0 0 16px}
 .lab-textarea{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:12px;color:#fff;font-family:'Inter',sans-serif;font-size:.85rem;line-height:1.5;resize:vertical;min-height:80px;box-sizing:border-box;transition:border-color .2s}
 .lab-textarea:focus{outline:none;border-color:rgba(21,101,255,.5)}
 .lab-textarea::placeholder{color:rgba(255,255,255,.3)}
@@ -646,7 +646,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   <div class="wrap">
     <div style="text-align:center;margin-bottom:48px">
       <span class="chip r" style="color:var(--cyan);border-color:rgba(0,200,240,.25)">Think With John</span>
-      <h2 class="shead r" style="color:#fff">Innovation Lab</h2>
+      <h2 class="shead r">Innovation Lab</h2>
       <p class="lab-intro r">Ten challenges to explore science, technology, and engineering on your own terms.</p>
     </div>
     <div class="lab-grid r r1">
