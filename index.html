@@ -318,6 +318,10 @@ select.cf-input option{color:#111;background:#fff}
 .lab-btn:hover{background:rgba(21,101,255,.2);border-color:var(--blue);color:#fff}
 .lab-btn.copy-btn{background:rgba(21,101,255,.15);border-color:rgba(21,101,255,.3);color:var(--blue-lt)}
 .lab-btn.copy-btn.copied{background:rgba(0,200,240,.1);border-color:var(--cyan);color:var(--cyan)}
+.lab-shuffle-btn{margin-top:32px;font-family:'Oswald',sans-serif;font-weight:600;font-size:.75rem;letter-spacing:2px;text-transform:uppercase;padding:12px 28px;border-radius:8px;border:1.5px solid rgba(0,200,240,.4);background:transparent;color:var(--cyan);cursor:pointer;transition:all .22s}
+.lab-shuffle-btn:hover{background:rgba(0,200,240,.1);border-color:var(--cyan)}
+.lab-char{font-size:.72rem;color:rgba(255,255,255,.3);text-align:right;margin-top:4px;font-family:'Oswald',sans-serif;letter-spacing:1px}
+.lab-char.warn{color:rgba(255,160,0,.7)}
 
 /* Mobile improvements */
 @media(max-width:768px){
@@ -646,43 +650,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   <div class="wrap" style="text-align:center">
     <span class="chip r" style="color:var(--cyan);border-color:rgba(0,200,240,.25)">Interactive</span>
     <h2 class="shead r" style="color:#fff">Innovation Lab</h2>
-    <p class="lab-intro r">Challenges to spark creative thinking. Write your ideas, then copy and keep them.</p>
-    <div class="lab-grid">
-
-      <div class="lab-card r">
-        <div class="lab-num">Challenge 01</div>
-        <h3>Build a Better School Day</h3>
-        <p>If you could redesign one part of the school day using technology, what would you change and why?</p>
-        <textarea class="lab-textarea" placeholder="Type your idea here..."></textarea>
-        <div class="lab-actions">
-          <button class="lab-btn" onclick="labClear(this)">Clear</button>
-          <button class="lab-btn copy-btn" onclick="labCopy(this)">Copy</button>
-        </div>
-      </div>
-
-      <div class="lab-card r r1">
-        <div class="lab-num">Challenge 02</div>
-        <h3>Your App Idea</h3>
-        <p>What problem in your daily life would you solve with an app? Describe the problem and your solution in 3–5 sentences.</p>
-        <textarea class="lab-textarea" placeholder="Type your idea here..."></textarea>
-        <div class="lab-actions">
-          <button class="lab-btn" onclick="labClear(this)">Clear</button>
-          <button class="lab-btn copy-btn" onclick="labCopy(this)">Copy</button>
-        </div>
-      </div>
-
-      <div class="lab-card r r2">
-        <div class="lab-num">Challenge 03</div>
-        <h3>Future Invention</h3>
-        <p>What invention do you think the world needs most in the next 10 years? What problem does it solve?</p>
-        <textarea class="lab-textarea" placeholder="Type your idea here..."></textarea>
-        <div class="lab-actions">
-          <button class="lab-btn" onclick="labClear(this)">Clear</button>
-          <button class="lab-btn copy-btn" onclick="labCopy(this)">Copy</button>
-        </div>
-      </div>
-
-    </div>
+    <p class="lab-intro r">Pick a challenge, write your idea, and see how it stacks up. New challenge every time.</p>
+    <div class="lab-grid" id="labGrid"></div>
+    <button class="lab-shuffle-btn r" id="labShuffle" onclick="labShuffle()">New Challenges</button>
   </div>
 </section>
 
@@ -694,9 +664,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
     <div class="ff-grid">
       <div class="fc r"><span class="fc-em">G</span><p>Plays Video Games</p></div>
       <div class="fc r r1"><span class="fc-em">L</span><p>Loves LEGOs</p></div>
-      <div class="fc r r2"><span class="fc-em">B</span><p>Learning Bass Guitar</p></div>
+      <div class="fc r r2"><span class="fc-em">S</span><p>Learning Saxophone</p></div>
       <div class="fc r r3"><span class="fc-em">F</span><p>Family First</p></div>
-      <div class="fc r r4"><span class="fc-em">S</span><p>Squad Goals</p></div>
+      <div class="fc r r4"><span class="fc-em">Q</span><p>Squad Goals</p></div>
       <div class="fc r r4"><span class="fc-em">+</span><p>Always Learning</p></div>
     </div>
   </div>
@@ -721,43 +691,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   </div>
 </section>
 
-<!-- CONTACT -->
-<section id="contact">
-  <div class="wrap">
-    <span class="chip r">Let's Connect</span>
-    <h2 class="shead r">Get In Touch</h2>
-    <p class="ssub r">For brand partnerships, speaking requests, press inquiries, or just to say hello.</p>
-    <div class="contact-wrap r">
-      <p class="contact-intro">Whether you're a brand, educator, mentor, or fellow creator, John loves connecting with people who share a passion for innovation and growth.</p>
-      <form class="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="submitContact(event)">
-        <input type="hidden" name="form-name" value="contact">
-        <input type="hidden" name="bot-field">
-        <div class="cf-row">
-          <input class="cf-input" type="text" name="name" placeholder="Your name" required autocomplete="name">
-          <input class="cf-input" type="email" name="email" placeholder="Your email" required autocomplete="email">
-        </div>
-        <select class="cf-input" name="type" required>
-          <option value="" disabled selected>What's this about?</option>
-          <option value="Partnership">Brand Partnership</option>
-          <option value="Speaking">Speaking / Appearance</option>
-          <option value="Press">Press / Media</option>
-          <option value="Mentorship">Mentorship / Collaboration</option>
-          <option value="Other">Other</option>
-        </select>
-        <textarea class="cf-input" name="message" placeholder="Tell me more..." rows="4" required></textarea>
-        <button type="submit" class="btn btn-solid cf-btn">Send Message →</button>
-      </form>
-      <div id="contactSuccess" style="display:none;text-align:center;padding:32px 0">
-        <p style="font-size:1.1rem;color:#fff;font-weight:600">Thanks! Message received.</p>
-        <p style="color:rgba(255,255,255,.65);margin-top:8px">I'll get back to you as soon as possible.</p>
-      </div>
-      <div class="contact-links" style="margin-top:20px">
-        <a href="https://instagram.com/johnbcreates" target="_blank" rel="noopener" class="cl cl-ig">Instagram · @johnbcreates</a>
-      </div>
-      <p class="contact-note">Managed by a parent. All collaboration opportunities reviewed before response.</p>
-    </div>
-  </div>
-</section>
 
 <!-- FOOTER -->
 <footer>
@@ -793,6 +726,7 @@ nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nl.classList.
 /* Scroll Reveal */
 const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.08});
 document.querySelectorAll('.r').forEach(el=>ro.observe(el));
+labShuffle();
 
 /* Counters */
 const co=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,t=+el.dataset.to;let c=0;const tm=setInterval(()=>{c+=Math.max(1,t/35);if(c>=t){el.textContent=t;clearInterval(tm);}else el.textContent=Math.ceil(c);},40);co.unobserve(el);});},{threshold:.15,rootMargin:'0px 0px -50px 0px'});
@@ -838,15 +772,50 @@ function filterProjects(cat,btn){
 }
 
 /* Innovation Lab copy */
-function labClear(btn){const ta=btn.closest('.lab-card').querySelector('textarea');ta.value='';}
+const LAB_CHALLENGES=[
+  {title:"Build a Better School Day",prompt:"If you could redesign one part of the school day using technology, what would you change and why?"},
+  {title:"Your App Idea",prompt:"What problem in your daily life would you solve with an app? Describe the problem and your solution in 3–5 sentences."},
+  {title:"Future Invention",prompt:"What invention do you think the world needs most in the next 10 years? What problem does it solve?"},
+  {title:"Study Smarter",prompt:"Study Oasis was built because focus fades after 20 minutes. What feature would you add to make studying better for you?"},
+  {title:"Tech for Good",prompt:"Name one real-world problem in your school or neighborhood. How could an app or website help solve it?"},
+  {title:"Your Startup Pitch",prompt:"You have 60 seconds to pitch your app idea to investors. Write your pitch: what it does, who it's for, and why it matters."},
+  {title:"The Algorithm",prompt:"Social media algorithms decide what you see. If you could reprogram one platform's algorithm to be better for teens, what would you change?"},
+  {title:"Code a Solution",prompt:"Pick a subject you find boring. How would you make it more engaging using technology or gamification?"},
+  {title:"Innovation in Music",prompt:"John plays saxophone and bass. How could technology change the way people learn or experience music?"},
+  {title:"21 Questions for the Future",prompt:"If you could ask an AI one question about the future of education, what would you ask — and why?"}
+];
+let labActive=[];
+function labShuffle(){
+  const grid=document.getElementById('labGrid');
+  const pool=[...LAB_CHALLENGES];
+  labActive=[];
+  while(labActive.length<3&&pool.length){
+    const idx=Math.floor(Math.random()*pool.length);
+    labActive.push(pool.splice(idx,1)[0]);
+  }
+  grid.innerHTML=labActive.map((ch,i)=>`
+    <div class="lab-card r${i>0?' r'+i:''}">
+      <div class="lab-num">Challenge 0${i+1}</div>
+      <h3>${ch.title}</h3>
+      <p>${ch.prompt}</p>
+      <textarea class="lab-textarea" placeholder="Type your idea here..." oninput="labCount(this)" maxlength="500"></textarea>
+      <div class="lab-char">0 / 500</div>
+      <div class="lab-actions">
+        <button class="lab-btn" onclick="labClear(this)">Clear</button>
+        <button class="lab-btn copy-btn" onclick="labCopy(this)">Copy</button>
+      </div>
+    </div>`).join('');
+  grid.querySelectorAll('.r').forEach(el=>ro.observe(el));
+}
+function labCount(ta){
+  const counter=ta.nextElementSibling;
+  const n=ta.value.length;
+  counter.textContent=n+' / 500';
+  counter.className='lab-char'+(n>400?' warn':'');
+}
+function labClear(btn){const ta=btn.closest('.lab-card').querySelector('textarea');ta.value='';labCount(ta);}
 function labCopy(btn){
   const ta=btn.closest('.lab-card').querySelector('textarea');
-  if(!ta.value.trim())return;
-  navigator.clipboard.writeText(ta.value).then(()=>{
-    btn.textContent='Copied!';btn.classList.add('copied');
-    setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('copied');},2000);
-  });
-}
 </script>
 </body>
 </html>
