@@ -192,7 +192,7 @@ h1.hero-name em{font-style:normal;color:var(--blue)}
 #lb-x:hover{opacity:1}
 
 /* JOURNEY */
-#journey{background:var(--dark)}
+#journey{background:var(--dark)}#projects+section+#journey,#projects~#journey{border-top:none}.journey-bridge{height:80px;background:linear-gradient(180deg,var(--off) 0%,var(--dark) 100%);margin:0;padding:0}@media(max-width:600px){.journey-bridge{height:48px}}
 .timeline{position:relative;padding-left:40px;max-width:720px}
 .timeline::before{content:'';position:absolute;left:10px;top:8px;bottom:8px;width:1px;background:linear-gradient(180deg,var(--cyan),rgba(0,200,240,.1))}
 .tl-item{position:relative;margin-bottom:56px}
@@ -617,8 +617,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   </div>
 </section>
 
+<div class="journey-bridge" aria-hidden="true"></div>
+
 <!-- JOURNEY -->
-<section id="journey" class="dark">
+<section id="journey" class="dark" style="padding-top:60px">
   <div class="wrap">
     <span class="chip r">Timeline</span>
     <h2 class="shead r">My Journey</h2>
