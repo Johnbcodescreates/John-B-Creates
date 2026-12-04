@@ -356,7 +356,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
     <li><a href="#projects">Projects</a></li>
     <li><a href="press.html">Highlights</a></li>
     <li><a href="#journey">Journey</a></li>
-    <li><a href="#work" class="nav-cta">Work With Me</a></li>
+    <li><a href="#work" class="nav-cta">Connect With Me</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <button class="ham" id="ham" aria-label="Open menu"><span></span><span></span><span></span></button>
@@ -374,7 +374,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
       <div class="btn-row">
         <a href="#achievements" class="btn btn-solid">Highlights</a>
         <a href="#books" class="btn btn-outline">My Books</a>
-        <a href="#work" class="btn btn-dark">Work With Me</a>
+        <a href="#work" class="btn btn-dark">Connect With Me</a>
       </div>
     </div>
     <div class="hero-img-wrap">
@@ -467,7 +467,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <section id="work">
   <div class="wrap">
     <span class="chip r">Partnerships</span>
-    <h2 class="shead r">Work With Me</h2>
+    <h2 class="shead r">Connect With Me</h2>
     <p class="ssub r">John is open to brand collaborations, speaking engagements, and media features that align with STEM, education, tech, and youth innovation.</p>
     <div class="work-grid">
       <div class="wc r"><div class="wc-icon wc-icon-text">01</div><h3>Brand Partnerships</h3><p>Partner with an authentic teen voice in STEM and technology. Ideal for ed-tech, coding, robotics, gaming, and youth-focused brands looking to reach engaged audiences.</p></div>
@@ -702,7 +702,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
     <li><a href="#projects">Projects</a></li>
     <li><a href="press.html">Highlights</a></li>
     <li><a href="#journey">Journey</a></li>
-    <li><a href="#work">Work With Me</a></li>
+    <li><a href="#work">Connect With Me</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <p class="footer-copy">© 2026 John I. Bolden II · JohnBCreates · Build. Invent. Innovate. Create.</p>
@@ -731,6 +731,11 @@ labShuffle();
 /* Counters */
 const co=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,t=+el.dataset.to;let c=0;const tm=setInterval(()=>{c+=Math.max(1,t/35);if(c>=t){el.textContent=t;clearInterval(tm);}else el.textContent=Math.ceil(c);},40);co.unobserve(el);});},{threshold:.15,rootMargin:'0px 0px -50px 0px'});
 document.querySelectorAll('.sb-num[data-to]').forEach(el=>co.observe(el));
+// Fallback: if stats already visible on load, animate immediately
+setTimeout(()=>{document.querySelectorAll('.sb-num[data-to]').forEach(el=>{
+  const r=el.getBoundingClientRect();
+  if(r.top<window.innerHeight)co.observe(el);
+});},400);
 
 /* Lightbox */
 function lb(el){document.getElementById('lb-img').src=el.querySelector('img').src;document.getElementById('lb').classList.add('on');document.body.style.overflow='hidden';}
