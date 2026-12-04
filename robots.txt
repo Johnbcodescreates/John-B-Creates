@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://johnbcreates.com/sitemap.xml
