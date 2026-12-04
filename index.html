@@ -318,10 +318,18 @@ select.cf-input option{color:#111;background:#fff}
 .lab-btn:hover{background:rgba(21,101,255,.2);border-color:var(--blue);color:#fff}
 .lab-btn.copy-btn{background:rgba(21,101,255,.15);border-color:rgba(21,101,255,.3);color:var(--blue-lt)}
 .lab-btn.copy-btn.copied{background:rgba(0,200,240,.1);border-color:var(--cyan);color:var(--cyan)}
-.lab-shuffle-btn{margin-top:32px;font-family:'Oswald',sans-serif;font-weight:600;font-size:.75rem;letter-spacing:2px;text-transform:uppercase;padding:12px 28px;border-radius:8px;border:1.5px solid rgba(0,200,240,.4);background:transparent;color:var(--cyan);cursor:pointer;transition:all .22s}
-.lab-shuffle-btn:hover{background:rgba(0,200,240,.1);border-color:var(--cyan)}
-.lab-char{font-size:.72rem;color:rgba(255,255,255,.3);text-align:right;margin-top:4px;font-family:'Oswald',sans-serif;letter-spacing:1px}
+.lab-single{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-lg);padding:40px;max-width:720px;margin:0 auto;text-align:left}
+.lab-challenge-num{font-family:'Oswald',sans-serif;font-weight:600;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--cyan);margin-bottom:12px}
+.lab-challenge-title{font-family:'Oswald',sans-serif;font-weight:700;font-size:1.4rem;color:#fff;margin-bottom:12px;line-height:1.3}
+.lab-challenge-prompt{font-size:.92rem;color:rgba(255,255,255,.6);line-height:1.75;margin-bottom:24px}
+.lab-textarea{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:16px;color:#fff;font-family:'Inter',sans-serif;font-size:.92rem;line-height:1.6;resize:vertical;min-height:140px;box-sizing:border-box;transition:border-color .2s}
+.lab-textarea:focus{outline:none;border-color:rgba(0,200,240,.4)}
+.lab-textarea::placeholder{color:rgba(255,255,255,.25)}
+.lab-footer{display:flex;align-items:center;justify-content:space-between;margin-top:14px;flex-wrap:wrap;gap:12px}
+.lab-char{font-size:.72rem;color:rgba(255,255,255,.3);font-family:'Oswald',sans-serif;letter-spacing:1px}
 .lab-char.warn{color:rgba(255,160,0,.7)}
+.lab-next-btn{background:rgba(0,200,240,.1);border-color:rgba(0,200,240,.35);color:var(--cyan)}
+.lab-next-btn:hover{background:rgba(0,200,240,.2)}
 
 /* Mobile improvements */
 @media(max-width:768px){
@@ -509,12 +517,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <!-- STATS -->
 <section id="stats">
   <div class="stats-row">
-    <div class="sb r"><span class="sb-num" data-to="3">0</span><span class="sb-lbl">Books Published</span></div>
-    <div class="sb r r1"><span class="sb-num" data-to="6">0</span><span class="sb-lbl">Media Features</span></div>
-    <div class="sb r r2"><span class="sb-num" data-to="1">0</span><span class="sb-lbl">App Challenge Win</span></div>
-    <div class="sb r r3"><span class="sb-num" data-to="2">0</span><span class="sb-lbl">Sci Olympiad Medals</span></div>
-    <div class="sb r r4"><span class="sb-num" style="font-size:1.1rem;letter-spacing:1px">Active</span><span class="sb-lbl">Honor Roll</span></div>
-    <div class="sb r r4"><span class="sb-num" style="font-size:1.1rem;letter-spacing:1px">Active</span><span class="sb-lbl">NJHS Member</span></div>
+    <div class="sb"><span class="sb-num" data-to="3">0</span><span class="sb-lbl">Books Published</span></div>
+    <div class="sb"><span class="sb-num" data-to="6">0</span><span class="sb-lbl">Media Features</span></div>
+    <div class="sb"><span class="sb-num" data-to="1">0</span><span class="sb-lbl">App Challenge Win</span></div>
+    <div class="sb"><span class="sb-num" data-to="2">0</span><span class="sb-lbl">Sci Olympiad Medals</span></div>
+    <div class="sb"><span class="sb-num" style="font-size:1.1rem;letter-spacing:1px">Active</span><span class="sb-lbl">Honor Roll</span></div>
+    <div class="sb"><span class="sb-num" style="font-size:1.1rem;letter-spacing:1px">Active</span><span class="sb-lbl">NJHS Member</span></div>
   </div>
 </section>
 
@@ -647,12 +655,26 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 
 <!-- INNOVATION LAB -->
 <section id="innovationlab">
-  <div class="wrap" style="text-align:center">
-    <span class="chip r" style="color:var(--cyan);border-color:rgba(0,200,240,.25)">Interactive</span>
-    <h2 class="shead r" style="color:#fff">Innovation Lab</h2>
-    <p class="lab-intro r">Pick a challenge, write your idea, and see how it stacks up. New challenge every time.</p>
-    <div class="lab-grid" id="labGrid"></div>
-    <button class="lab-shuffle-btn r" id="labShuffle" onclick="labShuffle()">New Challenges</button>
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:48px">
+      <span class="chip r" style="color:var(--cyan);border-color:rgba(0,200,240,.25)">Think With John</span>
+      <h2 class="shead r" style="color:#fff">Innovation Lab</h2>
+      <p class="lab-intro r">A new challenge every visit. Write your idea below.</p>
+    </div>
+    <div class="lab-single r r1" id="labCard">
+      <div class="lab-challenge-num" id="labNum">Challenge 01</div>
+      <h3 class="lab-challenge-title" id="labTitle"></h3>
+      <p class="lab-challenge-prompt" id="labPrompt"></p>
+      <textarea class="lab-textarea" id="labTextarea" placeholder="Type your response here..." oninput="labCount(this)" maxlength="600"></textarea>
+      <div class="lab-footer">
+        <span class="lab-char" id="labCharCount">0 / 600</span>
+        <div class="lab-actions">
+          <button class="lab-btn" onclick="labClear()">Clear</button>
+          <button class="lab-btn copy-btn" id="labCopyBtn" onclick="labCopyOne()">Copy</button>
+          <button class="lab-btn lab-next-btn" onclick="labNext()">Next Challenge &rarr;</button>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -726,7 +748,6 @@ nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nl.classList.
 /* Scroll Reveal */
 const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.08});
 document.querySelectorAll('.r').forEach(el=>ro.observe(el));
-labShuffle();
 
 /* Counters */
 const co=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,t=+el.dataset.to;let c=0;const tm=setInterval(()=>{c+=Math.max(1,t/35);if(c>=t){el.textContent=t;clearInterval(tm);}else el.textContent=Math.ceil(c);},40);co.unobserve(el);});},{threshold:.15,rootMargin:'0px 0px -50px 0px'});
@@ -779,39 +800,57 @@ function filterProjects(cat,btn){
 /* Innovation Lab copy */
 const LAB_CHALLENGES=[
   {title:"Build a Better School Day",prompt:"If you could redesign one part of the school day using technology, what would you change and why?"},
-  {title:"Your App Idea",prompt:"What problem in your daily life would you solve with an app? Describe the problem and your solution in 3–5 sentences."},
+  {title:"Your App Idea",prompt:"What problem in your daily life would you solve with an app? Describe the problem and your solution in 3 to 5 sentences."},
   {title:"Future Invention",prompt:"What invention do you think the world needs most in the next 10 years? What problem does it solve?"},
   {title:"Study Smarter",prompt:"Study Oasis was built because focus fades after 20 minutes. What feature would you add to make studying better for you?"},
-  {title:"Tech for Good",prompt:"Name one real-world problem in your school or neighborhood. How could an app or website help solve it?"},
-  {title:"Your Startup Pitch",prompt:"You have 60 seconds to pitch your app idea to investors. Write your pitch: what it does, who it's for, and why it matters."},
+  {title:"Tech for Good",prompt:"Name one real problem in your school or neighborhood. How could an app or website help solve it?"},
+  {title:"Your Startup Pitch",prompt:"You have 60 seconds to pitch your app idea to investors. Write your pitch — what it does, who it's for, and why it matters."},
   {title:"The Algorithm",prompt:"Social media algorithms decide what you see. If you could reprogram one platform's algorithm to be better for teens, what would you change?"},
-  {title:"Code a Solution",prompt:"Pick a subject you find boring. How would you make it more engaging using technology or gamification?"},
-  {title:"Innovation in Music",prompt:"John plays saxophone and bass. How could technology change the way people learn or experience music?"},
-  {title:"21 Questions for the Future",prompt:"If you could ask an AI one question about the future of education, what would you ask — and why?"}
+  {title:"Innovation in Music",prompt:"Technology is changing how people learn and experience music. What would you build to make music more accessible to everyone?"},
+  {title:"21 Questions for the Future",prompt:"If you could ask an AI one question about the future of education, what would you ask and why?"},
+  {title:"Design a School",prompt:"Forget classrooms and bells. If you designed a school from scratch using what you know about how kids actually learn, what would it look like?"}
 ];
-let labActive=[];
-function labShuffle(){
-  const grid=document.getElementById('labGrid');
-  const pool=[...LAB_CHALLENGES];
-  labActive=[];
-  while(labActive.length<3&&pool.length){
-    const idx=Math.floor(Math.random()*pool.length);
-    labActive.push(pool.splice(idx,1)[0]);
-  }
-  grid.innerHTML=labActive.map((ch,i)=>`
-    <div class="lab-card r${i>0?' r'+i:''}">
-      <div class="lab-num">Challenge 0${i+1}</div>
-      <h3>${ch.title}</h3>
-      <p>${ch.prompt}</p>
-      <textarea class="lab-textarea" placeholder="Type your idea here..." oninput="labCount(this)" maxlength="500"></textarea>
-      <div class="lab-char">0 / 500</div>
-      <div class="lab-actions">
-        <button class="lab-btn" onclick="labClear(this)">Clear</button>
-        <button class="lab-btn copy-btn" onclick="labCopy(this)">Copy</button>
-      </div>
-    </div>`).join('');
-  grid.querySelectorAll('.r').forEach(el=>ro.observe(el));
+let labIndex=Math.floor(Math.random()*LAB_CHALLENGES.length);
+function labLoad(){
+  const ch=LAB_CHALLENGES[labIndex];
+  document.getElementById('labNum').textContent='Challenge 0'+(labIndex+1);
+  document.getElementById('labTitle').textContent=ch.title;
+  document.getElementById('labPrompt').textContent=ch.prompt;
+  document.getElementById('labTextarea').value='';
+  document.getElementById('labCharCount').textContent='0 / 600';
+  document.getElementById('labCharCount').className='lab-char';
+  document.getElementById('labCopyBtn').textContent='Copy';
+  document.getElementById('labCopyBtn').classList.remove('copied');
 }
+function labNext(){labIndex=(labIndex+1)%LAB_CHALLENGES.length;labLoad();}
+function labCount(ta){
+  const n=ta.value.length;
+  const el=document.getElementById('labCharCount');
+  el.textContent=n+' / 600';
+  el.className='lab-char'+(n>500?' warn':'');
+}
+function labClear(){
+  const ta=document.getElementById('labTextarea');
+  ta.value='';labCount(ta);
+}
+function labCopy(btn){
+  const ta=btn.closest('.lab-card').querySelector('textarea');
+  if(!ta.value.trim())return;
+  navigator.clipboard.writeText(ta.value).then(()=>{
+    btn.textContent='Copied!';btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('copied');},2000);
+  });
+}
+function labCopyOne(){
+  const ta=document.getElementById('labTextarea');
+  if(!ta.value.trim())return;
+  navigator.clipboard.writeText(ta.value).then(()=>{
+    const b=document.getElementById('labCopyBtn');
+    b.textContent='Copied!';b.classList.add('copied');
+    setTimeout(()=>{b.textContent='Copy';b.classList.remove('copied');},2000);
+  });
+}
+labLoad();
 function labCount(ta){
   const counter=ta.nextElementSibling;
   const n=ta.value.length;
